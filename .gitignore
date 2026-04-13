@@ -1,0 +1,32 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+.env
+
+# Backend
+backend/target/
+backend/.mvn/
+backend/.idea/
+*.iml
+*.class
+*.jar
+*.war
+
+# Frontend
+frontend/node_modules/
+frontend/build/
+frontend/.env
+frontend/.env.local
+
+# Kubernetes secrets (never commit actual secrets)
+k8s/02-secrets.yaml
+
+# Docker
+.docker/
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.swp

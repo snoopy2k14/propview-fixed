@@ -1,0 +1,62 @@
+.properties-page { padding-top: var(--nav-h); }
+
+/* Search strip */
+.props-search-strip {
+  background: white; border-bottom: 1px solid var(--grey-200);
+  padding: 1rem 0; position: sticky; top: var(--nav-h); z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.props-type-tabs { display: flex; gap: 0; margin-bottom: 0.75rem; border-bottom: 1px solid var(--grey-200); }
+.props-type-tab {
+  padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 600;
+  color: var(--grey-600); border-bottom: 3px solid transparent;
+  transition: all 0.2s; margin-bottom: -1px;
+}
+.props-type-tab.active { color: var(--green); border-bottom-color: var(--green); }
+.props-type-tab:hover:not(.active) { color: var(--grey-800); }
+.props-search-row { display: flex; gap: 0.75rem; align-items: center; }
+.props-location-input { flex: 1; }
+.filter-dot { color: var(--green); font-size: 0.6rem; }
+
+/* Filters panel */
+.filters-panel {
+  background: var(--grey-100); border-bottom: 1px solid var(--grey-200);
+  padding: 1.25rem 0; animation: slideDown 0.2s ease;
+}
+@keyframes slideDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+.filters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; align-items: end; }
+
+/* Check group */
+.filter-checks .form-label { margin-bottom: 0.5rem; }
+.check-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.check-item {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.82rem; color: var(--grey-700); cursor: pointer;
+}
+.check-item input[type=checkbox] { accent-color: var(--green); }
+
+/* Results */
+.props-results { padding: 1.5rem var(--px); }
+.results-meta { margin-bottom: 1.25rem; }
+.results-count { font-size: 0.9rem; font-weight: 600; color: var(--grey-800); }
+
+.no-results {
+  padding: 4rem; text-align: center;
+  border: 1px solid var(--grey-200); border-radius: var(--radius-lg);
+  color: var(--grey-600);
+}
+
+/* Pagination */
+.pagination {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; margin-top: 3rem; padding-top: 2rem;
+  border-top: 1px solid var(--grey-200);
+}
+.page-info { font-size: 0.85rem; color: var(--grey-600); }
+.pagination .btn:disabled { opacity: 0.4; cursor: default; }
+
+@media (max-width: 640px) {
+  .filters-grid { grid-template-columns: 1fr 1fr; }
+  .props-search-row { flex-wrap: wrap; }
+  .props-location-input { min-width: 0; }
+}

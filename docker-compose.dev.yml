@@ -1,0 +1,17 @@
+version: '3.8'
+# Recommended for local development: only MongoDB in Docker.
+# Run backend with: cd backend && mvn spring-boot:run
+# Run frontend with: cd frontend && npm start
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: propview-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: propview
+volumes:
+  mongo-data:
